@@ -1,0 +1,150 @@
+﻿
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Intelligence Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header>
+    <div>
+        <h1>Parking Intelligence Dashboard</h1>
+        <p>PKLot 繚 PUCPR 繚 2012-10-29</p>
+    </div>
+    <span id="status">Loading...</span>
+</header>
+
+<!-- Parking Video Analysis -->
+
+<section class="panel video-panel">
+
+    <div class="section-heading">
+        <div>
+            <h2>Parking Occupancy Video Analysis</h2>
+            <p class="description">
+                Video-based parking occupancy detection results.
+            </p>
+        </div>
+    </div>
+
+    <div class="video-container">
+
+        <video
+            id="parkingVideo"
+            controls
+            preload="metadata"
+            playsinline
+        >
+            <source
+                src="/api/parking-video"
+                type="video/mp4"
+            />
+
+            Your browser does not support HTML5 video.
+        </video>
+
+    </div>
+
+    <div class="video-information">
+        <span class="video-status">
+            <i class="status-dot"></i>
+            Analysis Video
+        </span>
+
+        <span>Source: parking_occupancy.mp4</span>
+    </div>
+
+</section>
+
+
+<main>
+    <section class="stats">
+        <article class="card">
+            <span>Total Parking Slots</span>
+            <strong id="totalSlots">--</strong>
+        </article>
+        <article class="card">
+            <span>Peak Occupancy</span>
+            <strong id="peakRate">--</strong>
+        </article>
+        <article class="card">
+            <span>Peak Hour</span>
+            <strong id="peakHour">--</strong>
+        </article>
+        <article class="card">
+            <span>Observation Frames</span>
+            <strong id="totalFrames">--</strong>
+        </article>
+    </section>
+
+    <section class="panel">
+        <h2>Hourly Occupancy Analysis</h2>
+        <canvas id="hourlyChart"></canvas>
+    </section>
+
+    <section class="panel">
+        <h2>Parking Slot Dwell Time</h2>
+        <p class="description">
+            Cumulative estimated occupied time for each parking slot.
+        </p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Slot ID</th>
+                        <th>Occupied Time (min)</th>
+                        <th>Episodes</th>
+                        <th>Average Episode (min)</th>
+                        <th>Max Episode (min)</th>
+                    </tr>
+                </thead>
+                <tbody id="dwellTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+
+<section class="panel">
+    <h2>Spatial Parking Heatmap</h2>
+    <p class="description">
+        Actual parking layout with occupancy intensity.
+    </p>
+
+    <div class="map-legend">
+        <span><i class="low"></i> Low usage</span>
+        <span><i class="medium"></i> Medium usage</span>
+        <span><i class="high"></i> High usage</span>
+    </div>
+
+    <div class="parking-map-container">
+        <svg id="parkingMap"
+             viewBox="0 0 1280 720"
+             xmlns="http://www.w3.org/2000/svg"
+             preserveAspectRatio="xMidYMid meet">
+            <image
+                id="parkingBackground"
+                x="0" y="0"
+                width="1280" height="720"
+                href="/api/parking-background"
+            />
+            <g id="parkingPolygons"></g>
+        </svg>
+    </div>
+
+    <div id="slotDetails" class="slot-details">
+        Select a parking slot to view details.
+    </div>
+</section>
+
+    <footer>
+        Estimated from discrete image observations. Dwell time is not
+        an exact vehicle entry/exit measurement.
+    </footer>
+</main>
+
+<script src="/static/dashboard.js"></script>
+</body>
+</html>
